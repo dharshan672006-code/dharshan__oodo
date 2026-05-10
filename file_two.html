@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Travel Packing Checklist</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      background:#f2f6ff;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      min-height:100vh;
+    }
+
+    .container{
+      width:90%;
+      max-width:700px;
+      background:white;
+      padding:25px;
+      border-radius:12px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    h1{
+      text-align:center;
+      margin-bottom:20px;
+      color:#2c3e50;
+    }
+
+    .input-section{
+      display:flex;
+      gap:10px;
+      margin-bottom:20px;
+      flex-wrap:wrap;
+    }
+
+    input, select{
+      padding:10px;
+      border:1px solid #ccc;
+      border-radius:6px;
+      flex:1;
+    }
+
+    button{
+      padding:10px 15px;
+      border:none;
+      border-radius:6px;
+      cursor:pointer;
+      color:white;
+      font-weight:bold;
+    }
+
+    .add-btn{
+      background:#27ae60;
+    }
+
+    .reset-btn{
+      background:#e67e22;
+      margin-top:15px;
+      width:100%;
+    }
+
+    ul{
+      list-style:none;
+    }
+
+    li{
+      background:#f8f9fa;
+      margin-bottom:10px;
+      padding:12px;
+      border-radius:8px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .left{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .packed{
+      text-decoration:line-through;
+      color:gray;
+    }
+
+    .category{
+      font-size:12px;
+      background:#3498db;
+      color:white;
+      padding:3px 8px;
+      border-radius:12px;
+    }
+
+    .delete-btn{
+      background:#e74c3c;
+      padding:6px 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>Travel Packing Checklist</h1>
+
+    <div class="input-section">
+      <input type="text" id="itemInput" placeholder="Enter item name">
+
+      <select id="categorySelect">
+        <option value="Clothing">Clothing</option>
+        <option value="Documents">Documents</option>
+        <option value="Electronics">Electronics</option>
+        <option value="Accessories">Accessories</option>
+      </select>
+
+      <button class="add-btn" onclick="addItem()">Add Item</button>
+    </div>
+
+    <ul id="checklist"></ul>
+
+    <button class="reset-btn" onclick="resetChecklist()">
+      Reset Checklist
+    </button>
+  </div>
+
+  <script>
+    function addItem() {
+
+      let itemInput = document.getElementById("itemInput");
+      let category = document.getElementById("categorySelect").value;
+      let checklist = document.getElementById("checklist");
+
+      let itemText = itemInput.value.trim();
+
+      if(itemText === ""){
+        alert("Please enter an item");
+        return;
+      }
+
+      let li = document.createElement("li");
+
+      li.innerHTML = `
+        <div class="left">
+          <input type="checkbox" onchange="togglePacked(this)">
+          
+          <span class="item-text">${itemText}</span>
+
+          <span class="category">${category}</span>
+        </div>
+
+        <button class="delete-btn" onclick="removeItem(this)">
+          Remove
+        </button>
+      `;
+
+      checklist.appendChild(li);
+
+      itemInput.value = "";
+    }
+
+    function removeItem(button){
+      button.parentElement.remove();
+    }
+
+    function togglePacked(checkbox){
+
+      let text = checkbox.parentElement.querySelector(".item-text");
+
+      if(checkbox.checked){
+        text.classList.add("packed");
+      }
+      else{
+        text.classList.remove("packed");
+      }
+    }
+
+    function resetChecklist(){
+
+      let checkboxes = document.querySelectorAll("input[type='checkbox']");
+
+      checkboxes.forEach((checkbox)=>{
+        checkbox.checked = false;
+
+        let text = checkbox.parentElement.querySelector(".item-text");
+        text.classList.remove("packed");
+      });
+    }
+  </script>
+
+</body>
+</html>
